@@ -1,0 +1,29 @@
+# FastAPI and server
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+motor
+pymongo
+
+# Celery and Redis
+celery
+redis
+
+# Audio processing
+pedalboard
+pyloudnorm
+soundfile
+
+# HTTP client
+httpx
+
+# Utilities
+python-dotenv
+pydantic
+pydantic-settings
+
+# Auth
+python-jose[cryptography]
+passlib[bcrypt]

@@ -1,0 +1,103 @@
+version: '3.9'
+
+services:
+  client:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.client
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:4300
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "4300:4300"
+    volumes:
+      - ./api:/app
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - REDIS_URL=redis://redis:6379/0
+      - MINIO_URL=minio:9000
+      - MINIO_ACCESS_KEY=studioai
+      - MINIO_SECRET_KEY=password123
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - JWT_SECRET=change_this_in_production
+      - PORT=4300
+    depends_on:
+      - mongo
+      - redis
+      - minio
+
+  celery:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    command: celery -A tasks.celery_tasks worker --loglevel=info --concurrency=1
+    volumes:
+      - ./api:/app
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - REDIS_URL=redis://redis:6379/0
+      - MINIO_URL=minio:9000
+      - MINIO_ACCESS_KEY=studioai
+      - MINIO_SECRET_KEY=password123
+      - OLLAMA_URL=http://host.docker.internal:11434
+    depends_on:
+      - mongo
+      - redis
+
+  flower:
+    image: mher/flower
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    command: mongod --quiet --logpath /dev/null
+
+  mongo-express:
+    image: mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_BASICAUTH=false
+    depends_on:
+      - mongo
+
+  redis:
+    image: redis:7-alpine
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=studioai
+      - MINIO_ROOT_PASSWORD=password123
+    volumes:
+      - miniodata:/data
+
+volumes:
+  mongodata:
+  miniodata:

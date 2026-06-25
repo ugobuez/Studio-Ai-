@@ -1,0 +1,191 @@
+/* client/src/styles/gradient.css */
+
+/* ── Root gradient variables ─────────────────────────── */
+:root {
+  --grad-1: #667eea;   /* indigo */
+  --grad-2: #f093fb;   /* pink */
+  --grad-3: #4facfe;   /* sky blue */
+  --grad-4: #43e97b;   /* mint green */
+  --grad-5: #fa709a;   /* rose */
+  --grad-6: #fee140;   /* amber */
+  --text-dark: #1a1a2e;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --shadow: 0 8px 32px rgba(102, 126, 234, 0.18);
+}
+
+/* ── Full-page animated gradient background ──────────── */
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 20%,
+    #f093fb 40%,
+    #4facfe 60%,
+    #43e97b 80%,
+    #fee140 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Glassmorphism cards ─────────────────────────────── */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+}
+
+/* ── Gradient buttons ────────────────────────────────── */
+.btn-generate {
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.85rem 2.5rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-generate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(102, 126, 234, 0.55);
+  color: #fff;
+}
+.btn-generate:disabled {
+  opacity: 0.65;
+  transform: none;
+}
+
+/* ── Style tag chips ─────────────────────────────────── */
+.style-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: rgba(255,255,255,0.55);
+  color: var(--text-dark);
+  transition: all 0.15s;
+  margin: 0.2rem;
+}
+.style-tag.active {
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  color: #fff;
+  border-color: transparent;
+}
+.style-tag:hover:not(.active) {
+  border-color: #667eea;
+  background: rgba(255,255,255,0.85);
+}
+
+/* ── Progress bar gradient ───────────────────────────── */
+.progress-bar-studio {
+  background: linear-gradient(90deg, #667eea, #f093fb, #4facfe);
+  background-size: 200% 100%;
+  animation: progressShimmer 1.5s linear infinite;
+  border-radius: 50px;
+}
+@keyframes progressShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Waveform container ──────────────────────────────── */
+.waveform-container {
+  background: rgba(255,255,255,0.5);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: inset 0 2px 12px rgba(102,126,234,0.12);
+}
+
+/* ── Distribution checklist ──────────────────────────── */
+.check-pass  { color: #28a745; font-weight: 600; }
+.check-warn  { color: #fd7e14; font-weight: 600; }
+.check-fail  { color: #dc3545; font-weight: 600; }
+
+/* ── Navbar ──────────────────────────────────────────── */
+.studio-navbar {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+  margin-bottom: 2rem;
+}
+.studio-navbar .navbar-brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.studio-navbar .nav-link {
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: color 0.2s;
+}
+.studio-navbar .nav-link:hover,
+.studio-navbar .nav-link.active {
+  color: #667eea;
+}
+
+/* ── Form controls ───────────────────────────────────── */
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+}
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* ── Dropzone ───────────────────────────────────────── */
+.dropzone {
+  border: 2px dashed rgba(102, 126, 234, 0.5);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.2s;
+}
+.dropzone.active {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+/* ── Modal ──────────────────────────────────────────── */
+.modal-content {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+}
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
